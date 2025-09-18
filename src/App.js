@@ -1,20 +1,30 @@
-
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SideBar from './components/SideBar';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from './components/Home';
+import About from './components/About';
+import Contact from './components/Contact';
+
 function App() {
   return (
-    <div className="App">
-     <Header/>
-     <div className='container'>
-      <SideBar/> 
-      <main className='main'>
-         Hello!!!
-      </main>
-     </div>
-     <Footer/>
-    </div>
+    <Router>
+      <div className="App">
+        <Header/>
+        <div className='container'>
+          <SideBar/> 
+          <main className='main'>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </main>
+        </div>
+        <Footer/>
+      </div>
+    </Router>
   );
 }
 
